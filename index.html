@@ -42,7 +42,7 @@
       "description": "EyeQ Optical is a boutique independent optometry practice in Cooper City, Florida, owned by Dr. Wafa Abdulrazzaq. The practice specializes in advanced dry eye treatment with OptiLight IPL, myopia management for children using MiSight and Stellest, Neurolens for digital eye strain, triLift aesthetic treatments, and a curated luxury frame collection. EyeQ Optical serves Cooper City, Davie, Pembroke Pines, Weston, Southwest Ranches, Hollywood, and Miramar.",
       "url": "https://youreyeq.com/",
       "telephone": "+1-954-434-1414",
-      "email": "eyedocwafa@gmail.com",
+      "email": "hello@youreyeq.com",
       "priceRange": "$$$",
       "image": "https://youreyeq.com/og-image.jpg",
       "logo": "https://youreyeq.com/logo.png",
@@ -88,7 +88,7 @@
       "medicalSpecialty": ["Optometric","Ophthalmologic"],
       "availableService": [
         {"@type":"MedicalProcedure","name":"Comprehensive Eye Exam","description":"Adult, senior, pediatric, and diabetic eye examinations using current-generation diagnostic imaging."},
-        {"@type":"MedicalProcedure","name":"Dry Eye Treatment with OptiLight IPL","description":"FDA-approved intense pulsed light treatment for dry eye disease caused by meibomian gland dysfunction."},
+        {"@type":"MedicalProcedure","name":"Dry Eye Treatment with OptiLight IPL and OptiPlus RF","description":"Combined FDA-cleared intense pulsed light and radiofrequency treatment for dry eye disease caused by meibomian gland dysfunction. EyeQ Optical uses both technologies together as the standard dry eye protocol."},
         {"@type":"MedicalProcedure","name":"Myopia Management for Children","description":"Slowing the progression of childhood nearsightedness using MiSight 1 day contact lenses and Stellest spectacle lenses."},
         {"@type":"MedicalProcedure","name":"Neurolens Evaluation","description":"Diagnosis and treatment of eye misalignment that causes headaches, neck strain, and digital eye fatigue."},
         {"@type":"MedicalProcedure","name":"triLift Aesthetic Treatment","description":"A three-in-one facial treatment using dynamic muscle stimulation, microneedling, and radiofrequency, performed by an optometrist."},
@@ -117,7 +117,15 @@
           "name": "What is OptiLight IPL and does it treat dry eye?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "OptiLight by Lumenis is the first FDA-approved intense pulsed light treatment specifically for dry eye disease caused by meibomian gland dysfunction. A typical course is four sessions, two to four weeks apart. Patients report meaningful symptom relief, including less burning, fewer drops, and longer comfortable screen time. EyeQ Optical in Cooper City has performed IPL for years and pairs it with a full dry eye workup so the treatment matches your specific subtype."
+            "text": "OptiLight by Lumenis is the first FDA-approved intense pulsed light treatment specifically for dry eye disease caused by meibomian gland dysfunction. At EyeQ Optical, OptiLight is combined with OptiPlus radiofrequency in the same session as the standard dry eye protocol. A typical course is four sessions, two to four weeks apart. Patients report meaningful symptom relief, including less burning, fewer drops, and longer comfortable screen time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is OptiPlus RF and how is it different from OptiLight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OptiPlus by Lumenis is a radiofrequency device that complements OptiLight IPL in the treatment of dry eye disease. While OptiLight uses intense pulsed light to address inflammation, OptiPlus uses controlled radiofrequency to gently heat the periocular tissue, improving meibomian gland function and restoring the lipid layer of the tear film. At EyeQ Optical, OptiLight and OptiPlus are combined in the same session as the standard dry eye protocol, providing more thorough treatment than IPL alone."
           }
         },
         {
@@ -173,7 +181,7 @@
           "name": "What makes EyeQ Optical different from a chain optical?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "EyeQ Optical is independently owned by Dr. Wafa Abdulrazzaq, who has been practicing since 2004 and opened the doors at the current Cooper City location in 2007. The frame board is hand-curated rather than dictated by corporate buyers, including Oliver Peoples, KREWE, Maui Jim, Silhouette, Gucci, Dior, Saint Laurent, Bottega Veneta, Tom Ford, Valentino, Celine, and Loewe. Exam time is unhurried, equipment is current generation, and the doctor you book with is the doctor who sees you, every time."
+            "text": "EyeQ Optical is independently owned by Dr. Wafa Abdulrazzaq, who has been practicing since 2004 and opened the doors at the current Cooper City location in 2007. The frame board is hand-curated rather than dictated by corporate buyers, including Oliver Peoples, KREWE, Maui Jim, Silhouette, Gucci, Dior, Saint Laurent, Bottega Veneta, Tom Ford, Valentino, Celine, and Fred. Exam time is unhurried, equipment is current generation, and the doctor you book with is the doctor who sees you, every time."
           }
         },
         {
@@ -446,6 +454,15 @@
     aspect-ratio: 5/6;
     opacity: 0;
     animation: fadeIn 1.4s 0.6s forwards;
+    overflow: visible;
+  }
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--rule-strong);
+    box-shadow: 0 2px 0 var(--rule), 0 30px 60px -30px rgba(31, 26, 20, 0.25);
+    filter: saturate(0.92) contrast(1.02);
   }
   .eye-chart {
     position: absolute;
@@ -662,6 +679,41 @@
     opacity: 0.5;
   }
 
+  /* ============ EXPERIENCE BAND ============ */
+  .experience-band {
+    position: relative;
+    height: 60vh;
+    min-height: 420px;
+    max-height: 680px;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .experience-band img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    opacity: 0.82;
+    filter: saturate(0.9) contrast(1.02);
+  }
+  .experience-band-caption {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--paper);
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    padding: 0 1.5rem;
+    max-width: 30ch;
+    line-height: 1.3;
+  }
+
   /* ============ SPECIALTIES ============ */
   .specialties {
     background: var(--ink);
@@ -813,7 +865,46 @@
   .frames-header {
     text-align: center;
     max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+  .frames-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 1280px;
     margin: 0 auto 5rem;
+  }
+  @media (min-width: 720px) { .frames-showcase { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1080px) { .frames-showcase { grid-template-columns: repeat(6, 1fr); } }
+  .frames-showcase figure {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    transition: transform 0.4s;
+  }
+  .frames-showcase figure:hover { transform: translateY(-4px); }
+  .frames-showcase figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(1.02);
+    transition: transform 0.6s;
+  }
+  .frames-showcase figure:hover img { transform: scale(1.04); }
+  .frames-showcase figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.5rem 0.75rem;
+    background: linear-gradient(to top, rgba(31, 26, 20, 0.85), transparent);
+    color: var(--paper);
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-align: center;
   }
   .frames-tiers {
     display: grid;
@@ -890,23 +981,16 @@
   @media (min-width: 880px) { .doctor-grid { grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: center; } }
   .doctor-portrait {
     aspect-ratio: 3/4;
-    background: linear-gradient(160deg, var(--bronze) 0%, var(--ink-soft) 100%);
     position: relative;
     overflow: hidden;
     border: 1px solid var(--rule-strong);
+    box-shadow: 0 30px 60px -30px rgba(31, 26, 20, 0.25);
   }
-  .doctor-portrait::after {
-    content: "WA";
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--serif);
-    font-size: 8rem;
-    color: rgba(241, 232, 214, 0.18);
-    font-style: italic;
-    font-weight: 300;
+  .doctor-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(1.02);
   }
   .doctor-name {
     font-family: var(--serif);
@@ -953,6 +1037,69 @@
     text-transform: uppercase;
     letter-spacing: 0.18em;
     color: var(--ink-soft);
+  }
+
+  /* ============ TEAM ============ */
+  .team {
+    padding: 7rem 2rem;
+    background: var(--paper);
+  }
+  .team-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  @media (min-width: 880px) { .team-grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
+  .team-photo {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    box-shadow: 0 30px 60px -30px rgba(31, 26, 20, 0.25);
+  }
+  .team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(1.02);
+  }
+  .team-copy p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 1.2rem;
+  }
+  .team-names {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .team-name {
+    font-family: var(--serif);
+  }
+  .team-name strong {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+  .team-name span {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--bronze);
+    font-family: var(--sans);
+    font-weight: 500;
   }
 
   /* ============ REVIEWS ============ */
@@ -1238,18 +1385,9 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="eye-chart" aria-label="Eye chart spelling EYEQ">
-        <div class="eye-chart-top">Cooper City · FL</div>
-        <div class="eye-chart-rows">
-          <div class="eye-chart-row">E</div>
-          <div class="eye-chart-row">Y E</div>
-          <div class="eye-chart-row">E Y E</div>
-          <div class="eye-chart-row">E Y E Q</div>
-        </div>
-        <div class="eye-chart-bottom">Est. 2007</div>
-      </div>
+      <img src="hero-interior.jpg" alt="Inside EyeQ Optical: warm boutique optical with the EYEQ OPTICAL neon sign glowing above the frame wall" class="hero-image" />
       <div class="hero-stamp">
-        <span class="hero-stamp-line">Practicing</span>
+        <span class="hero-stamp-line">Dr. Wafa</span>
         <strong>2004</strong>
         <span class="hero-stamp-line">to today</span>
       </div>
@@ -1267,7 +1405,7 @@
     <span>Tom Ford</span>
     <span>Bottega Veneta</span>
     <span>Celine</span>
-    <span>Loewe</span>
+    <span>Fred</span>
     <span>Valentino</span>
     <span>KREWE</span>
     <span>Maui Jim</span>
@@ -1281,7 +1419,7 @@
     <span>Tom Ford</span>
     <span>Bottega Veneta</span>
     <span>Celine</span>
-    <span>Loewe</span>
+    <span>Fred</span>
     <span>Valentino</span>
     <span>KREWE</span>
     <span>Maui Jim</span>
@@ -1296,8 +1434,13 @@
     <h2>Same doctor. <em>Every</em> time.</h2>
     <div class="intro-divider"></div>
     <p class="intro-body">Dr. Wafa Abdulrazzaq has been practicing optometry since 2004 and opened EyeQ Optical in Cooper City in 2007, a cold start with no inherited patient list. Almost twenty years on, the philosophy is unchanged. The doctor you book is the doctor who sees you. The exam takes the time it needs. The frame board is hand-picked. The clinical work goes further than most patients expect from an optometrist.</p>
-    <div class="intro-rule">Established 2007</div>
   </div>
+</section>
+
+<!-- ============ EXPERIENCE BAND ============ -->
+<section class="experience-band reveal" aria-label="A patient trying on frames at EyeQ Optical">
+  <img src="patient-tryon.jpg" alt="A patient at EyeQ Optical trying on frames in natural light by the window" />
+  <p class="experience-band-caption">The right pair is the one you can't put down.</p>
 </section>
 
 <!-- ============ SPECIALTIES ============ -->
@@ -1310,9 +1453,9 @@
     <div class="specialties-grid">
       <article class="specialty">
         <div class="specialty-num">01</div>
-        <h3>OptiLight <em>IPL</em></h3>
+        <h3>OptiLight <em>+ OptiPlus</em></h3>
         <div class="specialty-tag">For Dry Eye Disease</div>
-        <p>FDA-approved intense pulsed light for dry eye disease. A four-session course addresses the inflammation and meibomian gland dysfunction that drops alone cannot reach. Each treatment is paired with a full diagnostic workup so your protocol matches your specific subtype.</p>
+        <p>Stop planning your day around burning, irritated eyes. Our standard dry eye protocol combines OptiLight IPL and OptiPlus radiofrequency, the two FDA-cleared technologies that address inflammation and meibomian gland dysfunction at the source. Most patients feel meaningful relief within the first few sessions.</p>
         <a href="/services/dry-eye-optilight-ipl/">Learn more</a>
       </article>
 
@@ -1320,7 +1463,7 @@
         <div class="specialty-num">02</div>
         <h3>Myopia <em>Management</em></h3>
         <div class="specialty-tag">For Nearsighted Children</div>
-        <p>Slow the progression of childhood nearsightedness with evidence-based treatment, including MiSight 1 day contact lenses, Stellest spectacle lenses, and personalized options based on each child's progression. Earlier intervention means lower lifetime risk of retinal disease.</p>
+        <p>Reduce your child's lifetime risk of serious eye disease. Childhood myopia is more than a prescription that gets stronger each year, it is the leading predictor of retinal disease and glaucoma in adulthood. We use MiSight 1 day contact lenses, Stellest spectacle lenses, and personalized treatment plans to slow the progression while their eyes are still developing.</p>
         <a href="/services/myopia-management/">Learn more</a>
       </article>
 
@@ -1328,15 +1471,15 @@
         <div class="specialty-num">03</div>
         <h3><em>Neurolens</em></h3>
         <div class="specialty-tag">For Headaches and Digital Eye Strain</div>
-        <p>Headaches, neck strain, and digital eye fatigue often trace back to a small eye misalignment that standard prescriptions miss. Neurolens corrects it with a contoured prism, measured precisely in our office.</p>
+        <p>Finally understand why your headaches haven't gone away. Persistent headaches, neck and shoulder tension, and that tired-eye feeling after a day at the screen often trace back to a small eye misalignment that standard prescriptions miss. Neurolens corrects it with a contoured prism, measured precisely in our office.</p>
         <a href="/services/neurolens/">Learn more</a>
       </article>
 
       <article class="specialty">
         <div class="specialty-num">04</div>
         <h3><em>triLift</em></h3>
-        <div class="specialty-tag">For Facial Firming and Eye Area</div>
-        <p>A three-in-one facial treatment using dynamic muscle stimulation, microneedling, and radiofrequency. Performed by an optometrist with expertise in the eye area, for patients who want the way they look to match how they feel.</p>
+        <div class="specialty-tag">For Facial Firming and the Eye Area</div>
+        <p>Look as refreshed as you feel. A non-invasive treatment that combines dynamic muscle stimulation, microneedling, and radiofrequency to lift, firm, and smooth the skin around the eyes and across the face. Performed by an optometrist with deep expertise in the periocular region.</p>
         <a href="/services/trilift/">Learn more</a>
       </article>
 
@@ -1344,7 +1487,7 @@
         <div class="specialty-num">05</div>
         <h3>Comprehensive <em>Exams</em></h3>
         <div class="specialty-tag">For Every Age</div>
-        <p>Unhurried adult, senior, pediatric, and diabetic eye examinations using current-generation diagnostic imaging. The doctor you book is the doctor who sees you, every time.</p>
+        <p>An eye exam that actually takes the time to get it right. Unhurried adult, senior, pediatric, and diabetic eye examinations using current-generation diagnostic imaging. The doctor you book is the doctor who sees you, every visit.</p>
         <a href="/services/eye-exams/">Learn more</a>
       </article>
 
@@ -1352,7 +1495,7 @@
         <div class="specialty-num">06</div>
         <h3>Specialty <em>Contacts</em></h3>
         <div class="specialty-tag">Sclerals, Multifocals, Dailies</div>
-        <p>Multifocal, scleral, and standard contact lens fittings. We solve cases other practices defer, including dry-eye-friendly daily disposables matched to your tear profile.</p>
+        <p>Comfortable contact lenses for the cases other practices defer. Multifocal lenses for patients tired of reaching for readers, scleral lenses for irregular corneas and severe dry eye, and dry-eye-friendly daily disposables matched to your specific tear profile.</p>
         <a href="/services/contact-lenses/">Learn more</a>
       </article>
     </div>
@@ -1370,7 +1513,7 @@
     <div>
       <p class="section-eyebrow">The EyeQ Dry Eye Protocol</p>
       <h2>Beyond <em>drops.</em></h2>
-      <p style="font-size:1.05rem; color:var(--ink-soft); line-height:1.8; max-width:50ch;">Dry eye is not one disease, it is a category. Aqueous deficient, evaporative, mixed, autoimmune, post-LASIK, contact-lens induced. Each one has a different fix. Our protocol identifies which type you have, then treats the cause.</p>
+      <p style="font-size:1.05rem; color:var(--ink-soft); line-height:1.8; max-width:50ch;">Dry eye is not one disease, it is a category. Do you have aqueous deficient, evaporative, mixed, autoimmune, post-LASIK, or contact-lens induced dry eye? Each one has a different fix. Our protocol identifies which type you have, then treats the cause.</p>
 
       <ul class="feature-list">
         <li>
@@ -1384,7 +1527,7 @@
           <span class="num">02</span>
           <div class="copy">
             <strong>Treat the inflammation</strong>
-            <span>OptiLight IPL sessions target the inflammation at the root of meibomian gland dysfunction.</span>
+            <span>Our standard protocol combines OptiLight IPL and OptiPlus radiofrequency in the same session, targeting inflammation and meibomian gland dysfunction at the source.</span>
           </div>
         </li>
         <li>
@@ -1416,6 +1559,33 @@
     <p class="lede" style="margin: 0 auto;">Every frame chosen by hand. From sport to luxury to true independent design houses.</p>
   </div>
 
+  <div class="frames-showcase">
+    <figure>
+      <img src="brand-gucci.jpg" alt="Gucci official dealer display at EyeQ Optical" loading="lazy" />
+      <figcaption>Gucci</figcaption>
+    </figure>
+    <figure>
+      <img src="frame-bottega.jpg" alt="Bottega Veneta eyeglasses on display" loading="lazy" />
+      <figcaption>Bottega Veneta</figcaption>
+    </figure>
+    <figure>
+      <img src="frame-fred-sun.jpg" alt="Fred sunglasses on display" loading="lazy" />
+      <figcaption>Fred</figcaption>
+    </figure>
+    <figure>
+      <img src="frame-fred-case.jpg" alt="A pair of Fred eyeglasses in their case" loading="lazy" />
+      <figcaption>In the case</figcaption>
+    </figure>
+    <figure>
+      <img src="staff-wes.jpg" alt="Wes assisting a patient at the autorefractor at EyeQ Optical" loading="lazy" />
+      <figcaption>In the chair</figcaption>
+    </figure>
+    <figure>
+      <img src="staff-betsy.jpg" alt="Betsy at the EyeQ Optical reception counter helping a patient" loading="lazy" />
+      <figcaption>At the front desk</figcaption>
+    </figure>
+  </div>
+
   <div class="frames-tiers">
     <article class="tier">
       <div class="tier-num">Tier 01</div>
@@ -1443,8 +1613,8 @@
       <h3>Luxury · LVMH</h3>
       <ul class="tier-brands">
         <li>Dior</li>
-        <li>Loewe</li>
         <li>Celine</li>
+        <li>Fred</li>
       </ul>
     </article>
 
@@ -1487,11 +1657,13 @@
 <!-- ============ DOCTOR ============ -->
 <section class="doctor reveal" id="doctor">
   <div class="doctor-grid">
-    <div class="doctor-portrait" aria-hidden="true"></div>
+    <div class="doctor-portrait">
+      <img src="doctor-slitlamp.jpg" alt="Dr. Wafa Abdulrazzaq performing a slit lamp eye examination at EyeQ Optical in Cooper City, FL" />
+    </div>
     <div>
       <p class="section-eyebrow">Your optometrist</p>
       <h2 class="doctor-name">Dr. Wafa <em>Abdulrazzaq</em></h2>
-      <p class="doctor-title">Optometrist · Owner · Founder, EyeQ Optical</p>
+      <p class="doctor-title">Optometrist · Owner · Founder</p>
       <div class="doctor-bio">
         <p>Dr. Wafa has been practicing optometry since 2004 and founded EyeQ Optical in Cooper City in 2007, a cold start with no inherited patient base. Her clinical focus has grown with the field, from comprehensive primary eye care into advanced dry eye management, myopia management, and aesthetic optometry.</p>
         <p>Her first position out of optometry school was at Rand Eye Institute, a respected high-volume ophthalmology practice in South Florida, before she opened her own boutique practice. She is an active voice in the independent optometry community and a member of PECAA, the professional buying group for independent eye care professionals.</p>
@@ -1500,6 +1672,29 @@
         <div class="doctor-stat"><strong>2004</strong><span>Practicing Since</span></div>
         <div class="doctor-stat"><strong>One</strong><span>Doctor, Always</span></div>
         <div class="doctor-stat"><strong>4.9★</strong><span>Google Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team reveal" id="team">
+  <div class="team-header">
+    <p class="section-eyebrow" style="justify-content:center; display:inline-flex;">The EyeQ Team</p>
+    <h2>Familiar faces, every <em>visit.</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-photo">
+      <img src="team-group.jpg" alt="The EyeQ Optical team at the Cooper City practice: Dr. Wafa Abdulrazzaq, Wes, Betsy, and Teresa in front of the sunglass wall" />
+    </div>
+    <div class="team-copy">
+      <p>The team behind EyeQ Optical has stayed small on purpose. Four people, one practice, every patient seen by someone who knows the place inside out.</p>
+      <p>From the front desk to the exam chair to the frame board, you are met by the same people on your first visit and your tenth. It is the kind of continuity that chain optical does not offer, and it is one of the reasons patients return year after year.</p>
+      <div class="team-names">
+        <div class="team-name"><strong>Dr. Wafa</strong><span>Optometrist</span></div>
+        <div class="team-name"><strong>Wes</strong><span>Optician</span></div>
+        <div class="team-name"><strong>Betsy</strong><span>Patient Care</span></div>
+        <div class="team-name"><strong>Teresa</strong><span>Patient Care</span></div>
       </div>
     </div>
   </div>
@@ -1543,9 +1738,9 @@
         <dt>Phone</dt>
         <dd><a href="tel:9544341414">954.434.1414</a></dd>
         <dt>Email</dt>
-        <dd><a href="mailto:eyedocwafa@gmail.com">eyedocwafa@gmail.com</a></dd>
+        <dd><a href="mailto:hello@youreyeq.com">hello@youreyeq.com</a></dd>
         <dt>Insurance</dt>
-        <dd class="insurance-detail"><strong>In-network with VSP and EyeMed.</strong> We are out-of-network for medical insurance and other vision plans. For out-of-network patients, we provide an itemized receipt with diagnosis codes so you can submit for reimbursement from your insurance carrier.</dd>
+        <dd class="insurance-detail"><strong>In-network with VSP and EyeMed.</strong> For all other plans, we offer competitive transparent pricing and provide itemized receipts with diagnosis codes for out-of-network reimbursement.</dd>
       </dl>
 
       <div class="visit-hours">
@@ -1611,7 +1806,7 @@
       <h5>Contact</h5>
       <ul>
         <li><a href="tel:9544341414">954.434.1414</a></li>
-        <li><a href="mailto:eyedocwafa@gmail.com">eyedocwafa@gmail.com</a></li>
+        <li><a href="mailto:hello@youreyeq.com">hello@youreyeq.com</a></li>
         <li>9620 Stirling Rd, Ste 105<br>Cooper City, FL 33024</li>
       </ul>
     </div>
