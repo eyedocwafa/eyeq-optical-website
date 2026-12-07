@@ -327,25 +327,38 @@
 
   /* ============ HERO ============ */
   .hero {
-    min-height: 100vh;
-    padding: 7rem 2rem 4rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     position: relative;
     overflow: hidden;
+    padding-top: 72px;
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    max-width: 1400px;
-    margin: 0 auto;
+  .hero-banner {
+    position: relative;
     width: 100%;
-    align-items: center;
+    overflow: hidden;
+    height: 60vh;
+    min-height: 420px;
+    max-height: 760px;
+    background: var(--ink);
+  }
+  .hero-banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: saturate(0.92) contrast(1.02);
+    opacity: 0;
+    animation: fadeIn 1.4s 0.2s forwards;
+  }
+  .hero-content {
+    padding: 4rem 2rem 5rem;
+  }
+  .hero-content-inner {
+    max-width: 1100px;
+    margin: 0 auto;
   }
   @media (min-width: 880px) {
-    .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 5rem; }
+    .hero-banner { height: 72vh; }
+    .hero-content { padding: 5rem 2rem 6rem; }
   }
 
   .hero-eyebrow {
@@ -517,10 +530,11 @@
 
   .hero-stamp {
     position: absolute;
-    bottom: -1.8rem;
-    right: -1.8rem;
+    bottom: 2rem;
+    right: 2rem;
     width: 140px;
     height: 140px;
+    z-index: 3;
     border-radius: 50%;
     background: var(--bronze);
     color: var(--paper);
@@ -949,6 +963,19 @@
     padding: 0.2rem 0;
   }
   .tier-brands li:last-child { border: none; }
+  .tier-brands li .coming {
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    font-weight: 500;
+    margin-left: 0.6rem;
+    vertical-align: middle;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--bronze);
+    border-radius: 2px;
+  }
   .frames-footer {
     text-align: center;
     margin-top: 4rem;
@@ -1153,6 +1180,213 @@
     margin-right: 0.6em;
   }
 
+  /* ============ APPOINTMENT ============ */
+  .appointment {
+    padding: 7rem 2rem;
+    background: var(--paper-warm);
+  }
+  .appointment-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+  }
+  .appointment-header h2 { margin-bottom: 1.5rem; }
+  .appointment-lede {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 50ch;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+  .appointment-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  @media (min-width: 880px) { .appointment-grid { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
+
+  .appointment-call {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 420px;
+    border: 1px solid var(--rule-strong);
+  }
+  .appointment-call-eyebrow {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--bronze-light);
+    font-weight: 500;
+  }
+  .appointment-call h3 {
+    color: var(--paper);
+    font-size: 2rem;
+    line-height: 1.1;
+    margin: 1.5rem 0 1.5rem;
+  }
+  .appointment-call h3 em { color: var(--bronze-light); font-style: italic; }
+  .appointment-call-number {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 500;
+    display: block;
+    color: var(--paper);
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+    transition: color 0.3s;
+  }
+  .appointment-call-number:hover { color: var(--bronze-light); }
+  .appointment-call-hours {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #ffffff22;
+  }
+  .appointment-call-hours h5 {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--bronze-light);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .appointment-call-hours ul {
+    list-style: none;
+    font-family: var(--serif);
+    font-size: 1rem;
+  }
+  .appointment-call-hours li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem 0;
+  }
+  .appointment-call-hours li span:last-child { color: #c8c0ad; }
+
+  .appointment-form {
+    background: var(--paper);
+    padding: 3rem 2.5rem;
+    border: 1px solid var(--rule-strong);
+  }
+  .appointment-form-eyebrow {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--bronze);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .appointment-form h3 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .appointment-form h3 em { font-style: italic; color: var(--bronze); font-weight: 300; }
+  .appointment-form-sub {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  @media (min-width: 540px) { .form-row.two { grid-template-columns: 1fr 1fr; } }
+  .form-field label {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule-strong);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.2s;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-field textarea {
+    min-height: 90px;
+    resize: vertical;
+    font-family: var(--sans);
+  }
+  .form-field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238a6e3a'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.2rem;
+    padding-right: 2.5rem;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--bronze);
+  }
+  .form-submit {
+    width: 100%;
+    padding: 1.2rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-weight: 500;
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--sans);
+    margin-top: 1rem;
+  }
+  .form-submit:hover {
+    background: var(--bronze);
+    border-color: var(--bronze);
+  }
+  .form-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 1.2rem;
+    line-height: 1.5;
+  }
+  .form-success {
+    display: none;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .form-success h4 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .form-success h4 em { font-style: italic; color: var(--bronze-light); }
+
   /* ============ VISIT / LOCATION ============ */
   .visit {
     padding: 7rem 2rem;
@@ -1347,7 +1581,7 @@
     .visit-info dt { padding-top: 1rem; }
     .doctor-stats { grid-template-columns: 1fr; gap: 1.5rem; }
     .footer-bottom { flex-direction: column; text-align: center; }
-    .hero-stamp { width: 110px; height: 110px; bottom: -1rem; right: -1rem; }
+    .hero-stamp { width: 100px; height: 100px; bottom: 1rem; right: 1rem; }
     .hero-stamp strong { font-size: 1.6rem; }
   }
 </style>
@@ -1363,6 +1597,7 @@
     <a href="#specialties">Care</a>
     <a href="#frames">Eyewear</a>
     <a href="#doctor">Dr. Wafa</a>
+    <a href="#appointment">Book</a>
     <a href="#visit">Visit</a>
   </div>
   <a href="tel:9544341414" class="nav-cta">Book · 954.434.1414</a>
@@ -1370,8 +1605,17 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero">
-  <div class="hero-grid">
-    <div>
+  <div class="hero-banner">
+    <img src="hero-interior.jpg" alt="Inside EyeQ Optical: warm boutique optical with the EYEQ OPTICAL neon sign glowing above the frame wall" class="hero-banner-image" />
+    <div class="hero-stamp">
+      <span class="hero-stamp-line">Dr. Wafa</span>
+      <strong>2004</strong>
+      <span class="hero-stamp-line">to today</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-content-inner">
       <p class="hero-eyebrow">Cooper City · Davie · Pembroke Pines</p>
       <h1>
         <span class="line"><span>Eyes seen</span></span>
@@ -1380,16 +1624,8 @@
       </h1>
       <p class="hero-sub">An independently owned boutique optometry practice in Cooper City, Florida. Clinical depth in dry eye, myopia management, and Neurolens, alongside a hand-curated frame collection you will not find at any chain.</p>
       <div class="hero-cta-row">
-        <a href="#visit" class="btn-primary">Book an Exam</a>
+        <a href="#appointment" class="btn-primary">Book an Exam</a>
         <a href="#specialties" class="btn-ghost">Explore Care</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <img src="hero-interior.jpg" alt="Inside EyeQ Optical: warm boutique optical with the EYEQ OPTICAL neon sign glowing above the frame wall" class="hero-image" />
-      <div class="hero-stamp">
-        <span class="hero-stamp-line">Dr. Wafa</span>
-        <strong>2004</strong>
-        <span class="hero-stamp-line">to today</span>
       </div>
     </div>
   </div>
@@ -1435,12 +1671,6 @@
     <div class="intro-divider"></div>
     <p class="intro-body">Dr. Wafa Abdulrazzaq has been practicing optometry since 2004 and opened EyeQ Optical in Cooper City in 2007, a cold start with no inherited patient list. Almost twenty years on, the philosophy is unchanged. The doctor you book is the doctor who sees you. The exam takes the time it needs. The frame board is hand-picked. The clinical work goes further than most patients expect from an optometrist.</p>
   </div>
-</section>
-
-<!-- ============ EXPERIENCE BAND ============ -->
-<section class="experience-band reveal" aria-label="A patient trying on frames at EyeQ Optical">
-  <img src="patient-tryon.jpg" alt="A patient at EyeQ Optical trying on frames in natural light by the window" />
-  <p class="experience-band-caption">The right pair is the one you can't put down.</p>
 </section>
 
 <!-- ============ SPECIALTIES ============ -->
@@ -1546,7 +1776,7 @@
         </li>
       </ul>
 
-      <a href="/services/dry-eye-optilight-ipl/" class="btn-primary">Book a Dry Eye Consult</a>
+      <a href="#appointment" class="btn-primary">Book a Dry Eye Consult</a>
     </div>
   </div>
 </section>
@@ -1625,6 +1855,7 @@
         <li>Tom Ford</li>
         <li>Oliver Peoples</li>
         <li>Valentino</li>
+        <li>Prada <span class="coming">Coming 2027</span></li>
         <li>Longchamp</li>
         <li>Silhouette</li>
       </ul>
@@ -1693,7 +1924,7 @@
       <div class="team-names">
         <div class="team-name"><strong>Dr. Wafa</strong><span>Optometrist</span></div>
         <div class="team-name"><strong>Wes</strong><span>Optician</span></div>
-        <div class="team-name"><strong>Betsy</strong><span>Patient Care</span></div>
+        <div class="team-name"><strong>Betsy</strong><span>Optician</span></div>
         <div class="team-name"><strong>Teresa</strong><span>Patient Care</span></div>
       </div>
     </div>
@@ -1724,6 +1955,144 @@
     </article>
   </div>
 </section>
+
+<!-- ============ APPOINTMENT ============ -->
+<section class="appointment reveal" id="appointment">
+  <div class="appointment-header">
+    <p class="section-eyebrow" style="justify-content:center; display:inline-flex;">Book an Appointment</p>
+    <h2>Call us, or <em>message</em> us.</h2>
+    <p class="appointment-lede">Whichever works for you. We'll confirm a time that fits your schedule within one business day.</p>
+  </div>
+
+  <div class="appointment-grid">
+    <!-- CALL CARD -->
+    <div class="appointment-call">
+      <div>
+        <p class="appointment-call-eyebrow">The fastest way</p>
+        <h3>Give us a <em>call.</em></h3>
+        <a href="tel:9544341414" class="appointment-call-number">954.434.1414</a>
+        <p style="color:#c8c0ad; font-size:0.95rem; line-height:1.6;">Our front desk can answer questions, confirm insurance, and book you on the spot.</p>
+      </div>
+      <div class="appointment-call-hours">
+        <h5>Office Hours</h5>
+        <ul>
+          <li><span>Tue</span><span>10am — 7pm</span></li>
+          <li><span>Wed — Fri</span><span>10am — 5pm</span></li>
+          <li><span>Sat</span><span>9am — 3pm</span></li>
+          <li><span>Sun & Mon</span><span>Closed</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="appointment-form">
+      <p class="appointment-form-eyebrow">Or send us a message</p>
+      <h3>Request an <em>appointment.</em></h3>
+      <p class="appointment-form-sub">Fill in a few details and we'll email you back to confirm a time.</p>
+
+      <form id="appt-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Replace this access_key with your real Web3Forms key once you sign up at web3forms.com -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY_HERE" />
+        <input type="hidden" name="subject" value="New appointment request from EyeQ Optical website" />
+        <input type="hidden" name="from_name" value="EyeQ Optical Website" />
+        <input type="checkbox" name="botcheck" style="display:none;" />
+
+        <div class="form-row two">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(954) 555-0100" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-row two">
+          <div class="form-field">
+            <label for="preferred">When would you like to come in?</label>
+            <input type="text" id="preferred" name="preferred_time" required placeholder="e.g. next Tuesday afternoon" />
+          </div>
+          <div class="form-field">
+            <label for="insurance">Vision Insurance</label>
+            <select id="insurance" name="insurance" required>
+              <option value="">Select one</option>
+              <option value="VSP">VSP</option>
+              <option value="EyeMed">EyeMed</option>
+              <option value="Other">Other / Out-of-network</option>
+              <option value="None">No vision insurance / Self-pay</option>
+              <option value="Not sure">I'm not sure</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="reason">Reason for visit (optional)</label>
+            <select id="reason" name="reason">
+              <option value="">Select one</option>
+              <option value="Comprehensive eye exam">Comprehensive eye exam</option>
+              <option value="Dry eye consultation (OptiLight + OptiPlus)">Dry eye consultation (OptiLight + OptiPlus)</option>
+              <option value="Myopia management for a child">Myopia management for a child</option>
+              <option value="Neurolens consultation">Neurolens consultation</option>
+              <option value="triLift consultation">triLift consultation</option>
+              <option value="Contact lens fitting">Contact lens fitting</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="notes">Anything else we should know? (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Symptoms, specific concerns, preferred doctor, etc."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="form-submit">Send Request</button>
+        <p class="form-note">We'll reply to confirm a time within one business day.<br>For same-day eye emergencies, please call <a href="tel:9544341414" style="color:var(--bronze); border-bottom:1px solid var(--bronze);">954.434.1414</a>.</p>
+      </form>
+
+      <div class="form-success" id="appt-success">
+        <h4>Thank <em>you.</em></h4>
+        <p>We've received your request and will email you within one business day to confirm your appointment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple form handler - swaps form for success message on submit
+  (function() {
+    var form = document.getElementById('appt-form');
+    var success = document.getElementById('appt-success');
+    if (!form) return;
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var data = new FormData(form);
+      fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function(r) { return r.json(); })
+        .then(function(json) {
+          if (json.success) {
+            form.style.display = 'none';
+            success.style.display = 'block';
+          } else {
+            alert('Something went wrong. Please call 954.434.1414 to book.');
+          }
+        })
+        .catch(function() {
+          alert('Something went wrong. Please call 954.434.1414 to book.');
+        });
+    });
+  })();
+</script>
 
 <!-- ============ VISIT / LOCATION ============ -->
 <section class="visit" id="visit">
